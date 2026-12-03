@@ -25,7 +25,7 @@ jobs:
       - run: npm install --no-audit --no-fund
       - run: npm run build
         env:
-          NEXT_PUBLIC_BASE_PATH: /${{ github.event.repository.name }}
+          NEXT_PUBLIC_BASE_PATH: ""  # custom domain kostologisi.psitopoleiopapachristou.gr (χωρίς υποφάκελο)
       - uses: actions/upload-pages-artifact@v3
         with:
           path: out
