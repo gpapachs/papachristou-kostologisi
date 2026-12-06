@@ -19,7 +19,7 @@ function Users() {
   const [busy, setBusy] = useState(false);
 
   const load = useCallback(async () => {
-    const { data, error } = await supabase().from('kost_profiles').select('id, username, full_name, role').order('username');
+    const { data, error } = await supabase().from('kost_profiles').select('id, username, full_name, role').not('username', 'like', '%\\_old').order('username');
     if (error) { setErr(error.message); setUsers([]); } else setUsers((data ?? []) as Profile[]);
   }, []);
   useEffect(() => { load(); }, [load]);
@@ -51,8 +51,8 @@ function Users() {
   return (
     <>
       <div className="page-head">
-        <div><h1>Χρήστες</h1><div className="muted">Το προσωπικό βλέπει μόνο συνταγές και δοσολογίες — όχι τιμές, κόστη ή κέρδη</div></div>
-        <button className="btn-primary" onClick={openNew}>+ Νέος χρήστης</button>
+        <div><h1>Χρήστες</h1><div className="muted">Κοινοί χρήστες με τις Κρατήσεις. Νέοι χρήστες, ρόλοι και κωδικοί αλλάζουν μόνο από εκεί. Το προσωπικό βλέπει μόνο συνταγές και δοσολογίες — όχι τιμές, κόστη ή κέρδη.</div></div>
+        <a className="btn-primary" href="https://kratiseis.psitopoleiopapachristou.gr/" target="_blank" rel="noopener">Διαχείριση στις Κρατήσεις ↗</a>
       </div>
       {!mode && err && <div className="alert alert-err" style={{ marginBottom: 14 }}>{err}</div>}
       {!users ? <p className="muted">Φόρτωση…</p> : (
@@ -61,7 +61,7 @@ function Users() {
             <thead><tr><th>Όνομα χρήστη</th><th>Ονοματεπώνυμο</th><th>Ρόλος</th></tr></thead>
             <tbody>
               {users.map((u) => (
-                <tr key={u.id} className="click" onClick={() => openEdit(u)}>
+                <tr key={u.id}>
                   <td><b>{u.username}</b>{u.id === profile?.id && <span className="muted small"> (εσύ)</span>}</td>
                   <td>{u.full_name ?? '—'}</td>
                   <td><span className={`badge ${u.role === 'admin' ? 'b-sub' : 'b-info'}`}>{u.role === 'admin' ? 'Διαχειριστής' : 'Προσωπικό'}</span></td>
